@@ -4,8 +4,8 @@
 
 ## Tính năng
 
-- **Lộ trình có checkpoint:** 8 chặng Nghe – Đọc (từ làm quen bài thi, Part 1–7 đến luyện đề) và 9 chặng Nói – Viết. Mỗi bài có ghi chú cách làm và mẹo; xong một chặng là đạt checkpoint, có thêm các mốc 10% / 25% / 50% / 75% / 100%.
-- **Thẻ từ vựng:** 116 từ TOEIC theo 9 chủ đề (văn phòng, nhân sự, tài chính, marketing, mua sắm, du lịch, sự kiện, sản xuất, từ nối). Lật thẻ, nghe phát âm, đánh dấu “Đã thuộc”.
+- **Lộ trình có bài giảng:** 8 chặng Nghe – Đọc (làm quen bài thi, Part 1–7, luyện đề) và 9 chặng Nói – Viết, tổng 39 bài. Bấm vào chặng để xem các bài, bấm vào bài để học: bài giảng, ví dụ có nút nghe phát âm, bài tập nhanh (Part 1–4 có câu nghe đọc bằng giọng máy). Xong một chặng là đạt checkpoint, có thêm các mốc 10% / 25% / 50% / 75% / 100%.
+- **Thẻ từ vựng:** 341 từ TOEIC theo 16 chủ đề (văn phòng, nhân sự, tài chính, marketing, mua sắm, du lịch, nhà hàng – sự kiện, sản xuất, nhà ở, y tế, công nghệ, hợp đồng, email, động từ, tính từ, từ nối). Lật thẻ, nghe phát âm, đánh dấu “Đã thuộc”.
 - **Trắc nghiệm từ vựng:** hai chiều Anh → Việt và Việt → Anh.
 - **Ngữ pháp:** 16 chủ điểm Part 5–6, gồm cả 12 thì, mỗi chủ điểm có tóm tắt quy tắc và câu kiểm tra.
 - **Luyện tập tổng hợp:** 64 câu kiểu Part 5 có giải thích.
@@ -33,6 +33,6 @@ Toàn bộ ghi chú, câu hỏi và danh sách từ vựng được soạn riên
 
 Dữ liệu nằm trong các thẻ `<script type="application/json">` trong `index.html`:
 
-- `course` – lộ trình (chặng, bài, ghi chú, link)
+- `course` – lộ trình: mỗi bài có `t` (tên), `p` (ý bài giảng), `e` (ví dụ `[tiếng Anh, tiếng Việt]`), `q` (câu hỏi `[đề, đáp án, số thứ tự đúng, giải thích, lời đọc audio]`), `l` (link)
 - `vocab` – từ vựng theo chủ đề: `[từ, loại từ, phiên âm, nghĩa]`
 - `gram` – chủ điểm ngữ pháp và câu kiểm tra
