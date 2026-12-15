@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học TOEIC cùng nhau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6770,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1b2830);--line:light-dark(#d3dde2,#2b3a44);--ok:light-dark(#1d7a46,#5fd194)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
+button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);padding:20px 0 0}
+.tab-mark{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:4px}
+header h1{font-size:clamp(30px,6vw,44px);margin:10px 0 6px}
+header p{margin:0 0 16px;color:var(--mute)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-weight:600;color:var(--mute);flex:none}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+</style>
+<header><div class="wrap">
+<span class="tab-mark">TOEIC 4 kỹ năng</span>
+<h1>Học TOEIC cùng nhau</h1>
+<p>Lộ trình tự học TOEIC có checkpoint, thẻ từ vựng theo chủ đề, 16 chủ điểm ngữ pháp và bài luyện Part 5.</p>
+<nav role="tablist">
+<button role="tab" data-v="road" aria-selected="true">Lộ trình</button>
+<button role="tab" data-v="cards" aria-selected="false">Thẻ từ vựng</button>
+<button role="tab" data-v="quiz" aria-selected="false">Trắc nghiệm từ</button>
+<button role="tab" data-v="gram" aria-selected="false">Ngữ pháp</button>
+<button role="tab" data-v="list" aria-selected="false">Danh sách từ</button>
+</nav>
+</div></header>
+
+<style>
+main{padding:24px 0 48px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.prog{flex:1 1 200px;height:10px;background:var(--panel);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.stat{color:var(--mute);font-size:14px}
+.card{background:var(--panel);border-radius:18px;min-height:300px;display:grid;place-items:center;text-align:center;padding:32px 20px;cursor:pointer;user-select:none}
+.card .w{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,8vw,56px);line-height:1.05}
+.card .ipa{color:var(--slate);margin-top:8px}
+.card .pos{display:inline-block;margin-top:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.card .m{font-size:24px;font-weight:600;margin-top:16px;color:var(--red)}
+.card .hint{font-size:13px;color:var(--mute);margin-top:18px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts .good{background:var(--ok);color:#fff;border:0}
+.acts .again{background:var(--red);color:#fff;border:0}
+@media(max-width:520px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.view[hidden]{display:none}
+</style>
+<main class="wrap">
+
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border-radius:18px;padding:20px}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:600 26px "Source Serif 4",Georgia,serif}
+.hero h2{font-size:24px;margin-bottom:4px}
+.next{margin-top:10px;background:var(--red);color:#fff;border:0;text-align:start}
+.miles{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.miles span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mute)}
+.miles span.on{background:var(--ok);border-color:var(--ok);color:#fff}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr)}.ring{margin:auto}}
+.track{display:flex;gap:6px;margin:20px 0 12px}
+.track button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.sec.done{border-color:var(--ok)}
+.sh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-radius:0;background:none;text-align:start;padding:12px 14px}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--panel)}
+.sec.done .num{background:var(--ok);color:#fff}
+.sh small{display:block;color:var(--mute);font-size:13px}
+.mini{height:6px;background:var(--panel);border-radius:4px;margin-top:6px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ok)}
+.pct{font-weight:600;font-size:15px}
+.body{border-top:1px solid var(--line);padding:6px 14px 12px}
+.extra{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+.les{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:start}
+.les:last-child{border-bottom:0}
+.les input{width:24px;height:24px;margin:10px;accent-color:var(--ok)}
+.note{margin:4px 0 0;color:var(--mute);font-size:15px}
+.les.ok .t{color:var(--mute);text-decoration:line-through}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.links a,.extra a{font-size:13px;text-decoration:none;color:var(--slate);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:32px;display:inline-flex;align-items:center}
+.links a:hover,.extra a:hover{border-color:var(--slate)}
+.les.cur{background:light-dark(#fff4f3,#2a1716);border-radius:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;max-width:calc(100vw - 32px);text-align:center}
+.toast[hidden]{display:none}
+</style>
+<section class="view" id="v-road">
+<div class="hero">
+<div class="ring" id="ring" style="--p:0"><b id="ringTxt">0%</b></div>
+<div><h2 id="heroT">Bắt đầu thôi!</h2><div class="stat" id="heroS"></div>
+<button class="next" id="nextBtn">Học tiếp →</button>
+<div class="miles" id="miles"></div></div>
+</div>
+<div class="track"><button data-t="nd" aria-pressed="true">Nghe – Đọc</button><button data-t="nv" aria-pressed="false">Nói – Viết</button></div>
+<p class="stat" id="trackStat"></p>
+<div id="secs"></div>
+<p class="stat">Bấm vào từng chặng để mở bài. Đọc xong ghi chú và làm theo thì tick bài đó. Tiến độ lưu trên trình duyệt của mỗi người, nên hai bạn có thể so tiến độ với nhau.</p>
+</section>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<section class="view" id="v-cards" hidden>
+<div class="bar">
+<select id="deck" aria-label="Chọn bộ từ"></select>
+<label class="stat"><input type="checkbox" id="onlyNew" checked> Chỉ từ chưa thuộc</label>
+</div>
+<div class="bar"><div class="prog"><i id="pbar"></i></div><span class="stat" id="pstat"></span></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ"></div>
+<div class="acts">
+<button id="bPrev">← Trước</button>
+<button id="bSay">🔊 Nghe</button>
+<button class="again" id="bAgain">Ôn lại</button>
+<button class="good" id="bGood">Đã thuộc</button>
+</div>
+<p class="stat">Phím tắt: Space lật thẻ · ← → chuyển thẻ · Enter = Đã thuộc</p>
+</section>
+
+<style>
+.q{background:var(--panel);border-radius:18px;padding:24px 20px}
+.q h2{font-size:clamp(28px,6vw,40px)}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts button{text-align:start;background:var(--bg)}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.score{font-size:15px;color:var(--mute);margin:10px 0}
+.exp{margin-top:12px;padding:12px;border-inline-start:4px solid var(--slate);background:var(--bg);border-radius:6px}
+</style>
+<section class="view" id="v-quiz" hidden>
+<div class="bar"><select id="qdeck" aria-label="Chọn bộ từ cho trắc nghiệm"></select>
+<select id="qmode" aria-label="Kiểu câu hỏi"><option value="en">Anh → Việt</option><option value="vi">Việt → Anh</option></select>
+<span class="stat" id="qscore"></span></div>
+<div class="q" id="qbox"></div>
+</section>
+
+<style>
+.lesson{border-top:1px solid var(--line);padding:20px 0}
+.lesson h2{font-size:28px;margin-bottom:10px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rule b{color:var(--slate)}
+.rule em{color:var(--mute)}
+@media(max-width:600px){.rule{grid-template-columns:minmax(0,1fr)}}
+.suf{display:flex;flex-wrap:wrap;gap:6px}
+.suf span{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px}
+</style>
+<section class="view" id="v-gram" hidden>
+<p class="stat" id="gramStat"></p>
+<div id="lessons"></div>
+<p class="stat">Mỗi chủ điểm có tóm tắt quy tắc và câu kiểm tra. Làm đúng hết câu kiểm tra là đạt checkpoint.</p>
+<div class="lesson"><h2>Luyện tập tổng hợp kiểu Part 5</h2>
+<p class="stat">Câu hỏi trộn ngẫu nhiên từ tất cả chủ điểm. Bấm đáp án để xem giải thích.</p>
+<div class="score" id="gscore"></div>
+<div class="q" id="gbox"></div></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.k{color:var(--ok);font-weight:600}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;flex:1 1 220px}
+</style>
+<section class="view" id="v-list" hidden>
+<div class="bar"><select id="ldeck" aria-label="Chọn bộ từ để xem"></select><input type="search" id="lq" placeholder="Tìm từ hoặc nghĩa…"><button id="reset">Xoá tiến độ</button></div>
+<div class="scroll"><table><thead><tr><th>#</th><th>Từ</th><th>Loại</th><th>Phiên âm</th><th>Nghĩa</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
+</section>
+</main>
+
+<script type="application/json" id="course">{"nd":[{"h":"Chặng 1: Làm quen bài thi TOEIC","x":[],"i":[["Cấu trúc bài Listening & Reading",[],"Bài thi gồm 200 câu trong 2 giờ: Nghe 100 câu (Part 1–4, khoảng 45 phút), Đọc 100 câu (Part 5–7, 75 phút). Mỗi kỹ năng 5–495 điểm, tổng 10–990."],["Đặt mục tiêu và lịch học",[],"Chọn mục tiêu điểm (ví dụ 600+). Học 45–60 phút mỗi ngày: 15 phút từ vựng, 20 phút ngữ pháp hoặc nghe, phần còn lại làm bài. Hai bạn có thể cùng tick checkpoint mỗi tối."],["Làm thử đề mẫu chính thức của ETS",[["Đề mẫu Listening & Reading (ETS)","https://www.ets.org/toeic/test-takers/sample-questions.html"]],"Làm thử một lần để biết mình đang ở đâu, chưa cần điểm cao. Ghi lại Part nào sai nhiều nhất."]]},{"h":"Chặng 2: Part 1 – Mô tả tranh (6 câu)","x":[],"i":[["Tranh có người",[],"Tập trung vào hành động: động từ ở thì hiện tại tiếp diễn (is holding, are walking). Câu sai thường nói đúng đồ vật nhưng sai hành động."],["Tranh đồ vật, phong cảnh",[],"Thường dùng bị động: is being + V3 (đang được làm, cần có người) và has been / is + V3 (trạng thái). Không có người trong tranh mà nghe “is being cleaned” thì thường sai."],["Bẫy hay gặp",[],"Từ phát âm giống nhau (walk/work, copy/coffee), từ đúng nhưng sai vị trí, sai số lượng. Loại trừ đáp án sai trước khi chọn."],["Cách luyện mỗi ngày",[],"Mở một bức ảnh bất kỳ, tự nói 3 câu mô tả theo hai mẫu trên. Hai bạn đổi ảnh cho nhau để luyện."]]},{"h":"Chặng 3: Part 2 – Hỏi đáp (25 câu)","x":[],"i":[["Câu hỏi Wh-",[],"Nghe thật rõ từ để hỏi đầu câu (When, Where, Who, Why, How). Đáp án đúng trả lời đúng loại thông tin; câu Yes/No gần như luôn sai với câu Wh-."],["Câu hỏi Yes/No và câu hỏi đuôi",[],"Đáp án đúng có thể không có Yes/No mà trả lời gián tiếp (I think so, It’s been postponed)."],["Câu đề nghị, yêu cầu",[],"Could you…, Why don’t we…, Would you like… Đáp án thường là đồng ý/từ chối lịch sự: Sure, I’d be happy to / Sorry, I’m busy."],["Câu trả lời vòng, gián tiếp",[],"Dạng khó nhất: “Let me check the schedule”, “Ask Mr. Kim” vẫn là câu trả lời đúng. Cẩn thận đáp án lặp lại từ trong câu hỏi, thường là bẫy."]]},{"h":"Chặng 4: Part 3 – Hội thoại ngắn (39 câu)","x":[],"i":[["Đọc trước câu hỏi",[],"Khi băng đọc hướng dẫn, đọc nhanh 3 câu hỏi và gạch từ khóa (who, where, what problem, what next). Câu trả lời thường xuất hiện theo đúng thứ tự câu hỏi."],["Chủ đề hay gặp",[],"Văn phòng, dịch vụ khách hàng, mua sắm, đặt chỗ, hội nghị, tuyển dụng. Học từ vựng theo chủ đề ở tab Từ vựng."],["Câu hỏi ngụ ý",[],"“What does the man mean when he says…?” Nghe ngữ cảnh trước và sau câu được trích, không dịch từng chữ."],["Câu hỏi có bảng, biểu đồ",[],"Nhìn bảng trước khi nghe. Đáp án thường là thông tin ở cột còn lại, không phải thông tin được nói thẳng ra."]]},{"h":"Chặng 5: Part 4 – Bài nói ngắn (30 câu)","x":[],"i":[["Các loại bài nói",[],"Thông báo, tin nhắn thoại, quảng cáo, giới thiệu diễn giả, hướng dẫn tham quan, bản tin. Câu đầu thường cho biết ai nói, nói ở đâu, nói về gì."],["Chiến thuật giống Part 3",[],"Đọc trước câu hỏi, đoán trước dạng thông tin (thời gian, địa điểm, lý do). Câu “What will listeners do next?” thường nằm ở cuối bài."],["Luyện nghe chép chính tả",[],"Mỗi ngày nghe 1 đoạn 30 giây, chép lại rồi so lời. Cách này giúp nghe ra nối âm và từ hay bị nuốt."]]},{"h":"Chặng 6: Part 5–6 – Ngữ pháp và từ vựng","x":[],"i":[["Học 16 chủ điểm ngữ pháp",[],"Mở tab Ngữ pháp, học lần lượt từng chủ điểm và làm câu kiểm tra. Đạt hết 16 checkpoint thì tick bài này."],["Chiến thuật Part 5",[],"Nhìn 4 đáp án trước: khác loại từ → bài cấu tạo từ, xem vị trí trống; khác thì → tìm dấu hiệu thời gian; khác nghĩa → bài từ vựng, phải đọc cả câu. Mỗi câu không quá 20–30 giây."],["Part 6: câu chèn vào đoạn văn",[],"Đọc câu trước và câu sau chỗ trống. Câu đúng phải nối được ý (đại từ this/they, từ nối however/therefore chỉ đúng nội dung)."],["Luyện tập tổng hợp",[],"Làm hết phần Luyện tập trong app, xem lại giải thích của mọi câu sai."]]},{"h":"Chặng 7: Part 7 – Đọc hiểu (54 câu)","x":[],"i":[["Đọc lướt và đọc tìm",[],"Đọc câu hỏi trước, gạch từ khóa, rồi dò tìm trong bài (tên, số, ngày). Không đọc kỹ từng chữ toàn bài."],["Các loại văn bản",[],"Email, thư, thông báo, quảng cáo, bài báo, tin nhắn chat, biểu mẫu. Mỗi loại có vị trí thông tin quen thuộc (mục đích email thường ở đoạn đầu)."],["Câu hỏi NOT, suy luận, đồng nghĩa",[],"NOT true: loại dần 3 đáp án có trong bài. Suy luận: chọn điều chắc chắn đúng từ bài. Từ đồng nghĩa: thay từ vào câu xem nghĩa có hợp không."],["Đoạn kép và đoạn ba",[],"Câu hỏi kết hợp thường cần nối thông tin giữa 2 văn bản (ví dụ ngày trong email + lịch trong bảng). Quản lý thời gian: khoảng 1 phút mỗi câu."]]},{"h":"Chặng 8: Luyện đề và xem lại lỗi","x":[],"i":[["Làm lại đề mẫu chính thức ETS",[["Đề mẫu Listening & Reading (ETS)","https://www.ets.org/toeic/test-takers/sample-questions.html"]],"Làm trọn bộ, bấm giờ như thi thật, rồi so với lần làm ở Chặng 1."],["Sổ ghi lỗi sai",[],"Mỗi câu sai ghi 1 dòng: Part, lý do sai (không biết từ, bẫy, hết giờ). Sau 2 tuần, ôn lại đúng các lỗi lặp nhiều nhất."],["Thi thử cùng nhau",[],"Hai bạn làm cùng một đề, cùng giờ, rồi chấm chéo và giải thích cho nhau câu sai. Giải thích cho người khác giúp nhớ lâu nhất."]]}],"nv":[{"h":"Nói – Viết: Tổng quan","x":[],"i":[["Cấu trúc bài Speaking & Writing",[["Đề mẫu Speaking & Writing (ETS)","https://www.ets.org/toeic/test-takers/practice/"]],"Speaking 11 câu khoảng 20 phút; Writing 8 câu khoảng 60 phút. Mỗi kỹ năng 0–200 điểm."]]},{"h":"Nói Q1–2: Đọc đoạn văn","x":[],"i":[["Phát âm và ngắt nghỉ",[],"Dùng 45 giây chuẩn bị để đọc thầm, đánh dấu chỗ ngắt sau dấu phẩy và trước từ nối. Nhấn vào tên riêng, con số và từ mang nội dung."],["Ngữ điệu",[],"Câu liệt kê: lên giọng ở từng mục, xuống giọng ở mục cuối. Câu hỏi Yes/No lên giọng cuối câu."]]},{"h":"Nói Q3–4: Mô tả tranh","x":[],"i":[["Khung trả lời 30 giây",[],"Tổng quát (This picture was taken at…) → người/vật chính → chi tiết xung quanh → cảm nhận ngắn. Dùng hiện tại tiếp diễn và There is/There are."]]},{"h":"Nói Q5–7: Trả lời câu hỏi","x":[],"i":[["Trả lời đủ ý, có mở rộng",[],"Trả lời thẳng câu hỏi, thêm 1 lý do hoặc ví dụ. Q7 (30 giây) nên có 2 ý. Không im lặng quá lâu, dùng “Well, …”, “Actually, …” để có thời gian nghĩ."]]},{"h":"Nói Q8–10: Trả lời dựa vào thông tin","x":[],"i":[["Đọc bảng trong 45 giây",[],"Nắm tiêu đề, ngày, giờ, địa điểm và các ghi chú như “cancelled”, “optional”. Q10 thường yêu cầu tóm tắt 2 mục trở lên."]]},{"h":"Nói Q11: Nêu quan điểm","x":[],"i":[["Khung 60 giây",[],"Nêu quan điểm → lý do 1 + ví dụ → lý do 2 + ví dụ → kết luận. Dùng In my opinion, First of all, For example, That’s why."]]},{"h":"Viết Q1–5: Viết câu theo tranh","x":[],"i":[["Dùng đúng 2 từ cho sẵn",[],"Viết một câu đúng ngữ pháp, có cả 2 từ (được đổi dạng từ). Ưu tiên câu đơn giản, chắc chắn đúng hơn câu dài dễ sai."]]},{"h":"Viết Q6–7: Trả lời email","x":[],"i":[["Cấu trúc email",[],"Chào → cảm ơn/nêu lý do viết → trả lời đủ mọi yêu cầu (thường 2 câu hỏi + 1 đề nghị) → kết thư. Đọc kỹ đề yêu cầu bao nhiêu ý."]]},{"h":"Viết Q8: Bài luận nêu quan điểm","x":[],"i":[["Dàn ý 300 từ trong 30 phút",[],"Mở bài nêu quan điểm → 2 đoạn thân bài, mỗi đoạn 1 lý do + ví dụ cụ thể → kết luận nhắc lại. Dành 5 phút cuối kiểm tra chính tả và thì."]]}]}</script>
+<script type="application/json" id="vocab">{"Văn phòng":[["agenda","n","/əˈdʒen.də/","chương trình cuộc họp"],["colleague","n","/ˈkɒl.iːɡ/","đồng nghiệp"],["deadline","n","/ˈded.laɪn/","hạn chót"],["department","n","/dɪˈpɑːt.mənt/","phòng ban"],["memo","n","/ˈmem.əʊ/","bản ghi nhớ nội bộ"],["photocopier","n","/ˈfəʊ.təʊˌkɒp.i.ər/","máy photocopy"],["supervisor","n","/ˈsuː.pə.vaɪ.zər/","người giám sát"],["schedule","n/v","/ˈʃedʒ.uːl/","lịch trình; lên lịch"],["postpone","v","/pəʊstˈpəʊn/","hoãn lại"],["attend","v","/əˈtend/","tham dự"],["assign","v","/əˈsaɪn/","giao việc"],["submit","v","/səbˈmɪt/","nộp"],["extension","n","/ɪkˈsten.ʃən/","số máy lẻ; sự gia hạn"],["conference room","n","/ˈkɒn.fər.əns ruːm/","phòng họp"],["stationery","n","/ˈsteɪ.ʃən.ər.i/","văn phòng phẩm"]],"Nhân sự":[["applicant","n","/ˈæp.lɪ.kənt/","người nộp đơn"],["candidate","n","/ˈkæn.dɪ.dət/","ứng viên"],["résumé","n","/ˈrez.juː.meɪ/","sơ yếu lý lịch"],["interview","n/v","/ˈɪn.tə.vjuː/","phỏng vấn"],["qualified","adj","/ˈkwɒl.ɪ.faɪd/","đủ năng lực"],["recruit","v","/rɪˈkruːt/","tuyển dụng"],["promote","v","/prəˈməʊt/","thăng chức"],["resign","v","/rɪˈzaɪn/","từ chức"],["retire","v","/rɪˈtaɪər/","nghỉ hưu"],["salary","n","/ˈsæl.ər.i/","lương"],["benefit","n","/ˈben.ɪ.fɪt/","phúc lợi"],["probation","n","/prəˈbeɪ.ʃən/","thời gian thử việc"],["orientation","n","/ˌɔː.ri.enˈteɪ.ʃən/","buổi định hướng nhân viên mới"],["performance review","n","/pəˈfɔː.məns rɪˈvjuː/","đánh giá hiệu suất"],["workshop","n","/ˈwɜːk.ʃɒp/","hội thảo thực hành"]],"Tài chính":[["budget","n","/ˈbʌdʒ.ɪt/","ngân sách"],["invoice","n","/ˈɪn.vɔɪs/","hóa đơn"],["receipt","n","/rɪˈsiːt/","biên lai"],["expense","n","/ɪkˈspens/","chi phí"],["revenue","n","/ˈrev.ən.juː/","doanh thu"],["profit","n","/ˈprɒf.ɪt/","lợi nhuận"],["reimburse","v","/ˌriː.ɪmˈbɜːs/","hoàn trả chi phí"],["account","n","/əˈkaʊnt/","tài khoản"],["deposit","n/v","/dɪˈpɒz.ɪt/","tiền đặt cọc; gửi tiền"],["loan","n","/ləʊn/","khoản vay"],["estimate","n/v","/ˈes.tɪ.mət/","ước tính"],["fiscal year","n","/ˈfɪs.kəl jɪər/","năm tài chính"],["quarterly","adj","/ˈkwɔː.təl.i/","hằng quý"],["audit","n/v","/ˈɔː.dɪt/","kiểm toán"]],"Marketing và bán hàng":[["advertisement","n","/ədˈvɜː.tɪs.mənt/","quảng cáo"],["campaign","n","/kæmˈpeɪn/","chiến dịch"],["launch","v","/lɔːntʃ/","ra mắt"],["promotion","n","/prəˈməʊ.ʃən/","khuyến mãi; quảng bá"],["survey","n","/ˈsɜː.veɪ/","khảo sát"],["competitor","n","/kəmˈpet.ɪ.tər/","đối thủ cạnh tranh"],["customer satisfaction","n","/ˈkʌs.tə.mər ˌsæt.ɪsˈfæk.ʃən/","sự hài lòng của khách hàng"],["discount","n","/ˈdɪs.kaʊnt/","giảm giá"],["brochure","n","/ˈbrəʊ.ʃər/","tờ quảng cáo gấp"],["target","n/v","/ˈtɑː.ɡɪt/","mục tiêu; nhắm tới"],["sales representative","n","/seɪlz ˌrep.rɪˈzen.tə.tɪv/","nhân viên kinh doanh"],["feedback","n","/ˈfiːd.bæk/","ý kiến phản hồi"]],"Mua sắm và dịch vụ":[["refund","n/v","/ˈriː.fʌnd/","hoàn tiền"],["exchange","v/n","/ɪksˈtʃeɪndʒ/","đổi hàng"],["warranty","n","/ˈwɒr.ən.ti/","bảo hành"],["out of stock","phr","","hết hàng"],["in stock","phr","","còn hàng"],["merchandise","n","/ˈmɜː.tʃən.daɪz/","hàng hóa"],["cashier","n","/kæʃˈɪər/","thu ngân"],["aisle","n","/aɪl/","lối đi giữa các kệ"],["checkout","n","/ˈtʃek.aʊt/","quầy thanh toán"],["complaint","n","/kəmˈpleɪnt/","lời phàn nàn"],["delivery","n","/dɪˈlɪv.ər.i/","sự giao hàng"],["shipment","n","/ˈʃɪp.mənt/","lô hàng"],["order","n/v","/ˈɔː.dər/","đơn hàng; đặt hàng"]],"Du lịch và đi lại":[["itinerary","n","/aɪˈtɪn.ər.ər.i/","lịch trình chuyến đi"],["boarding pass","n","/ˈbɔː.dɪŋ pɑːs/","thẻ lên máy bay"],["luggage","n","/ˈlʌɡ.ɪdʒ/","hành lý"],["reservation","n","/ˌrez.əˈveɪ.ʃən/","sự đặt chỗ"],["delay","n/v","/dɪˈleɪ/","sự chậm trễ; trì hoãn"],["departure","n","/dɪˈpɑː.tʃər/","sự khởi hành"],["arrival","n","/əˈraɪ.vəl/","sự đến nơi"],["round-trip","adj","/ˌraʊnd ˈtrɪp/","khứ hồi"],["accommodation","n","/əˌkɒm.əˈdeɪ.ʃən/","chỗ ở"],["commute","v","/kəˈmjuːt/","đi lại làm việc hằng ngày"],["fare","n","/feər/","giá vé"],["platform","n","/ˈplæt.fɔːm/","sân ga"],["traffic congestion","n","/ˈtræf.ɪk kənˈdʒes.tʃən/","tắc đường"]],"Nhà hàng và sự kiện":[["banquet","n","/ˈbæŋ.kwɪt/","tiệc lớn"],["catering","n","/ˈkeɪ.tər.ɪŋ/","dịch vụ đồ ăn"],["venue","n","/ˈven.juː/","địa điểm tổ chức"],["refreshments","n","/rɪˈfreʃ.mənts/","đồ ăn nhẹ, đồ uống"],["reception","n","/rɪˈsep.ʃən/","tiệc chiêu đãi; quầy lễ tân"],["guest speaker","n","/ɡest ˈspiː.kər/","diễn giả khách mời"],["register","v","/ˈredʒ.ɪ.stər/","đăng ký"],["attendee","n","/ə.tenˈdiː/","người tham dự"],["menu","n","/ˈmen.juː/","thực đơn"],["appetizer","n","/ˈæp.ɪ.taɪ.zər/","món khai vị"]],"Sản xuất và kỹ thuật":[["manufacture","v","/ˌmæn.jəˈfæk.tʃər/","sản xuất"],["assembly line","n","/əˈsem.bli laɪn/","dây chuyền lắp ráp"],["equipment","n","/ɪˈkwɪp.mənt/","thiết bị"],["maintenance","n","/ˈmeɪn.tən.əns/","bảo trì"],["malfunction","n","/ˌmælˈfʌŋk.ʃən/","sự trục trặc"],["inspection","n","/ɪnˈspek.ʃən/","sự kiểm tra"],["safety regulations","n","/ˈseɪf.ti ˌreɡ.jəˈleɪ.ʃənz/","quy định an toàn"],["warehouse","n","/ˈweə.haʊs/","nhà kho"],["inventory","n","/ˈɪn.vən.tər.i/","hàng tồn kho"],["supplier","n","/səˈplaɪ.ər/","nhà cung cấp"],["prototype","n","/ˈprəʊ.tə.taɪp/","nguyên mẫu"],["efficient","adj","/ɪˈfɪʃ.ənt/","hiệu quả"]],"Trạng từ và từ nối hay gặp":[["approximately","adv","/əˈprɒk.sɪ.mət.li/","xấp xỉ"],["immediately","adv","/ɪˈmiː.di.ət.li/","ngay lập tức"],["temporarily","adv","/ˈtem.pər.ər.əl.i/","tạm thời"],["promptly","adv","/ˈprɒmpt.li/","nhanh chóng; đúng giờ"],["currently","adv","/ˈkʌr.ənt.li/","hiện nay"],["however","adv","/haʊˈev.ər/","tuy nhiên"],["therefore","adv","/ˈðeə.fɔːr/","vì vậy"],["in addition","phr","/ɪn əˈdɪʃ.ən/","ngoài ra"],["as a result","phr","/æz ə rɪˈzʌlt/","kết quả là"],["in advance","phr","/ɪn ədˈvɑːns/","trước"],["according to","prep","/əˈkɔː.dɪŋ tuː/","theo"],["due to","prep","/ˈdjuː tuː/","do, vì"]]}</script>
+<script type="application/json" id="gram">[{"t":"Các thành phần cơ bản của câu","k":"Sentence Structure – Các thành phần cơ bản của câu","r":[["Câu tối thiểu","Chủ ngữ (S) + Động từ (V). Mỗi mệnh đề phải có đúng một động từ chia thì."],["5 mẫu câu","S + V · S + V + O · S + V + C (bổ ngữ) · S + V + O + O · S + V + O + C."],["Chủ ngữ","Danh từ, đại từ, V-ing, To V hoặc mệnh đề danh từ."],["Bổ ngữ","Sau động từ liên kết (be, become, remain, seem) là tính từ hoặc danh từ."],["Mẹo Part 5","Câu đã có động từ chính thì chỗ trống không thể là động từ chia thì nữa; câu chưa có thì chỗ trống thường là động từ."]],"q":[["The new manager ____ several changes to the schedule last week.",["made","making","to make","maker"],0,"Câu chưa có động từ chính, “last week” → quá khứ đơn."],["The proposal seems ____ to most board members.",["reason","reasonable","reasonably","reasoning"],1,"Sau động từ liên kết seem cần tính từ."],["The committee considered the plan ____.",["success","succeed","successful","successfully"],2,"Mẫu S + V + O + C: bổ ngữ cho tân ngữ là tính từ."]]},{"t":"Đại từ","k":"Kĩ năng xử lí câu hỏi về Đại từ (Buổi 1)","r":[["Chủ ngữ","I, you, he, she, it, we, they — đứng trước động từ."],["Tân ngữ","me, you, him, her, it, us, them — sau động từ hoặc giới từ."],["Tính từ sở hữu","my, your, his, her, its, our, their + danh từ."],["Đại từ sở hữu","mine, yours, his, hers, ours, theirs — thay cho “tính từ sở hữu + danh từ”, đứng một mình."],["Phản thân","myself, himself, themselves… dùng khi chủ ngữ và tân ngữ là một; by oneself = tự mình."],["Bất định","another + N số ít; other + N số nhiều; the others = những cái còn lại; each other = lẫn nhau; those who = những người mà."]],"q":[["Ms. Kim prefers to review the contracts ____.",["she","her","herself","hers"],2,"“tự mình làm” → đại từ phản thân."],["Please submit ____ expense reports by Friday.",["you","your","yours","yourself"],1,"Trước danh từ cần tính từ sở hữu."],["Our design is simpler than ____.",["they","them","their","theirs"],3,"theirs = their design, đứng một mình."],["Discounts are available to ____ who register early.",["that","those","these","them"],1,"those who = những người mà."]]},{"t":"Cấu tạo từ","k":"Cấu tạo từ","r":[["Danh từ","sau a/an/the, this/that, tính từ, tính từ sở hữu và giới từ. Hậu tố: -tion, -sion, -ment, -ance/-ence, -ness, -ity, -ure, -al, -ant (người)."],["Động từ","sau chủ ngữ; nguyên mẫu sau trợ động từ và trong câu mệnh lệnh. Hậu tố/tiền tố: -ize, -ify, -ate, en-/-en."],["Tính từ","trước danh từ; sau be, seem, remain, become. Hậu tố: -able, -ive, -ful, -ous, -al, -ic, -ant/-ent, -ly (costly, timely)."],["Trạng từ","bổ nghĩa cho động từ, tính từ, trạng từ, cả câu. Thường là tính từ + -ly."],["Cẩn thận","-ly không phải lúc nào cũng là trạng từ: friendly, costly, timely, likely là tính từ."]],"q":[["The ____ of the bridge will take two years.",["construct","construction","constructive","constructively"],1,"Sau “The”, trước “of” → danh từ."],["We need to ____ the hiring process.",["simple","simplify","simplicity","simply"],1,"Sau “to” cần động từ nguyên mẫu."],["The training was ____ for new staff.",["inform","information","informative","informatively"],2,"Sau be → tính từ."]]},{"t":"Chức năng của danh từ và động từ","k":"Chức năng của danh, động từ","r":[["Danh từ đếm được","số ít cần mạo từ/từ hạn định (a, the, this, each); số nhiều thêm -s."],["Không đếm được","information, equipment, furniture, advice, luggage, baggage, machinery — không có “a”, không thêm -s."],["Danh từ ghép","N + N (sales report, safety regulations); danh từ đứng trước thường ở số ít."],["Danh từ chỉ người vs vật","applicant (người) / application (đơn); attendee / attendance; consultant / consultation — xem nghĩa câu để chọn."],["Động từ","chia theo chủ ngữ và thì; sau to / trợ động từ là nguyên mẫu; câu mệnh lệnh bắt đầu bằng V nguyên mẫu."]],"q":[["All ____ must wear protective gear in the factory.",["employ","employees","employment","employer"],1,"“All” + danh từ số nhiều chỉ người."],["We received a lot of useful ____ from the consultant.",["advices","advice","advise","advising"],1,"advice không đếm được."],["Please ____ the attached form and return it.",["completion","completely","complete","completing"],2,"Câu mệnh lệnh: V nguyên mẫu."]]},{"t":"Chức năng của tính từ và trạng từ","k":"Chức năng của tính từ, trạng từ","r":[["Tính từ","bổ nghĩa cho danh từ (đứng trước) hoặc làm bổ ngữ sau be, become, remain, seem, look, keep, find + O + adj."],["Trạng từ","bổ nghĩa cho động từ, tính từ, phân từ, trạng từ khác hoặc cả câu (Unfortunately, …)."],["Vị trí trạng từ","be + adv + V-ing/V3 (is rapidly growing; was carefully reviewed); have + adv + V3."],["V-ing / V-ed làm tính từ","V-ing = gây ra cảm xúc (an exciting offer); V-ed = cảm thấy (excited staff)."],["Trạng từ hay gặp","hard, late, fast giữ nguyên; hardly = hầu như không; lately = gần đây; nearly = gần như."]],"q":[["The report was ____ prepared by the finance team.",["careful","carefully","care","carefulness"],1,"be + adv + V3."],["Sales have increased ____ this quarter.",["significant","significance","significantly","signify"],2,"Bổ nghĩa cho động từ increased."],["The staff were ____ about the new benefits.",["excite","exciting","excited","excitement"],2,"Người cảm thấy → V-ed."]]},{"t":"Hòa hợp chủ ngữ – động từ và thì","k":"Sự hòa hợp giữa chủ ngữ và động từ","r":[["Số nhiều","chủ ngữ số nhiều; Both A and B; A and B; A number of + N; The + adj (the unemployed)."],["Số ít","To V / V-ing làm chủ ngữ; everyone, something…; Each/Every + N; One of + Ns; The number of + Ns."],["Bỏ qua cụm chen giữa","The report [of this year] is… · Managers [in the Design Department] agree…"],["Lượng từ","each, every, another + N số ít; many, few, several + N số nhiều; much, little + N không đếm được."],["Dấu hiệu thì","hiện tại đơn (usually, currently); quá khứ (ago, last, yesterday); tương lai (next, by + tương lai gần); hiện tại hoàn thành (since, for, over the last); tương lai hoàn thành (by the time + hiện tại đơn, as of next…)."]],"q":[["Each of the rooms ____ a view of the sea.",["have","has","having","are having"],1,"Each of + Ns → động từ số ít."],["A number of complaints ____ received yesterday.",["was","were","is","has been"],1,"A number of → số nhiều; yesterday → quá khứ."],["By the time the store opens, we ____ all the shelves.",["stock","stocked","will have stocked","have stocked"],2,"By the time + hiện tại → tương lai hoàn thành."]]},{"t":"Liên từ và trạng từ liên kết","k":"Liên từ và trạng từ liên từ","r":[["Liên từ đẳng lập","and, but, or, so, yet — nối hai thành phần ngang hàng."],["Liên từ tương quan","both A and B · either A or B · neither A nor B · not only A but also B · whether A or B."],["Liên từ phụ thuộc + mệnh đề","because, since, although, though, while, whereas, if, unless, once, as soon as, until, before, after."],["Giới từ + danh từ (dễ nhầm)","because of / due to / owing to; despite / in spite of; during — không theo sau là mệnh đề."],["Trạng từ liên kết","however, therefore, moreover, otherwise, nevertheless, consequently — đứng đầu câu, sau dấu chấm/dấu chấm phẩy, thường có dấu phẩy."]],"q":[["____ the weather was bad, the event was a success.",["Despite","Although","However","Because of"],1,"Theo sau là mệnh đề + nghĩa tương phản → Although."],["Applicants must submit either a résumé ____ a portfolio.",["and","nor","or","but"],2,"either … or."],["The shipment was delayed; ____, we offered a discount.",["although","therefore","because","unless"],1,"Trạng từ liên kết sau dấu chấm phẩy, nghĩa “vì vậy”."]]},{"t":"Mệnh đề quan hệ","k":"Mệnh đề quan hệ","r":[["who / whom","thay cho người; who làm chủ ngữ, whom làm tân ngữ."],["which","thay cho vật; that thay cho cả người và vật (không dùng sau dấu phẩy hay giới từ)."],["whose + N","chỉ sở hữu (the client whose order…)."],["where / when","thay cho nơi chốn / thời gian (= giới từ + which)."],["Rút gọn","chủ động → V-ing (people living here); bị động → V3 (products made in Japan)."]],"q":[["The employee ____ proposal was selected will receive a bonus.",["who","whom","whose","which"],2,"Theo sau là danh từ “proposal” → whose."],["The hotel ____ we stayed offers free breakfast.",["which","where","who","whose"],1,"Thay cho nơi chốn, sau đó là mệnh đề đủ → where."],["Visitors ____ the factory must wear helmets.",["enter","entering","entered","to enter"],1,"Rút gọn mệnh đề quan hệ chủ động → V-ing."]]},{"t":"Danh động từ và động từ nguyên mẫu","k":"Danh động từ và động từ nguyên mẫu","r":[["+ To V","want, plan, decide, hope, agree, offer, refuse, expect, intend, aim, afford, fail, need."],["+ V-ing","enjoy, avoid, consider, suggest, recommend, finish, mind, postpone, delay, keep, include, risk."],["Sau giới từ","luôn là V-ing (interested in joining, before leaving). Chú ý “to” là giới từ: look forward to, be committed to, be dedicated to, object to."],["O + To V","ask, allow, require, encourage, enable, invite, remind, advise sb to do."],["Đổi nghĩa","remember/forget/stop/try + to V (việc sắp làm) khác + V-ing (việc đã làm)."]],"q":[["We look forward to ____ with you.",["work","working","worked","works"],1,"look forward to + V-ing."],["The manager decided ____ the meeting.",["postpone","postponing","to postpone","postponed"],2,"decide + to V."],["The new software enables staff ____ faster.",["work","to work","working","worked"],1,"enable + O + to V."]]},{"t":"Câu chủ động – bị động – phân từ","k":"Câu chủ động – Bị động – Phân từ","r":[["Cấu trúc bị động","be + V3 (chia be theo thì): is made, was made, has been made, will be made, is being made."],["Nhận diện","sau chỗ trống không có tân ngữ mà có by/giới từ → thường bị động; có tân ngữ → chủ động."],["Nội động từ","occur, happen, arrive, rise, remain, appear không có dạng bị động."],["Phân từ","V-ing mang nghĩa chủ động/đang diễn ra; V3 mang nghĩa bị động/đã hoàn thành (the attached file, the remaining items)."],["Bị động đặc biệt","be required/expected/asked/advised to do; be scheduled to; be located in."]],"q":[["The conference ____ in the main hall next month.",["holds","will hold","will be held","held"],2,"Hội nghị được tổ chức → bị động tương lai."],["Please read the ____ document carefully.",["attach","attaching","attached","attachment"],2,"Tài liệu được đính kèm → V3."],["The price increase ____ last week.",["was occurred","occurred","is occurred","occurs"],1,"occur là nội động từ, không dùng bị động."]]},{"t":"Giới từ","k":"Giới từ","r":[["Thời gian","at + giờ; on + ngày/thứ; in + tháng/năm; by (trước, không muộn hơn); until (cho đến khi); within (trong vòng); for + khoảng; since + mốc; during + danh từ."],["Nơi chốn","at (điểm), in (bên trong), on (bề mặt), next to, across from, along, throughout."],["Hay gặp trong TOEIC","in charge of, in advance, on behalf of, according to, prior to, in addition to, regardless of, except for, as of."],["Động từ + giới từ","comply with, depend on, apply for, respond to, participate in, account for, refrain from."],["Tính từ + giới từ","responsible for, eligible for, familiar with, aware of, capable of, similar to."]],"q":[["Reports must be submitted ____ Friday at the latest.",["until","by","since","during"],1,"Hạn chót → by."],["All employees must comply ____ the safety rules.",["to","with","for","on"],1,"comply with."],["Mr. Lee will speak ____ behalf of the director.",["in","at","on","for"],2,"on behalf of."]]},{"t":"Câu điều kiện và so sánh","k":"Câu điều kiện – Cấp so sánh","r":[["Loại 1","If + hiện tại đơn, will/can + V — có thể xảy ra."],["Loại 2","If + quá khứ đơn (were), would + V — trái hiện tại."],["Loại 3","If + had V3, would have V3 — trái quá khứ."],["Đảo ngữ","Should + S + V (= If loại 1), Were + S + to V (loại 2), Had + S + V3 (loại 3). Unless = if not."],["So sánh","bằng as + adj/adv + as; hơn adj-er / more adj + than; nhất the + adj-est / the most adj. Nhấn mạnh so sánh hơn: much, far, even, still, a lot. The + so sánh hơn…, the + so sánh hơn…"]],"q":[["If you ____ any questions, please call us.",["have","had","will have","would have"],0,"Điều kiện loại 1: If + hiện tại đơn."],["____ you need assistance, contact the front desk.",["If not","Should","Had","Were"],1,"Đảo ngữ loại 1: Should + S + V."],["This model is ____ more efficient than the old one.",["very","much","most","so"],1,"Nhấn mạnh so sánh hơn dùng much."]]},{"t":"Câu giả định","k":"Câu giả định (mới)","r":[["Cấu trúc","S + V (suggest, recommend, request, require, insist, ask, demand, propose) + that + S + V nguyên mẫu."],["Với tính từ","It is essential / important / necessary / vital / imperative that + S + V nguyên mẫu."],["Phủ định / bị động","that + S + not + V; that + S + be + V3."],["Mẹo","chủ ngữ số ít vẫn dùng V nguyên mẫu (that he submit, không phải submits)."]],"q":[["The director requested that every report ____ by noon.",["is submitted","be submitted","was submitted","submits"],1,"Giả định bị động: be + V3."],["It is essential that each guest ____ a badge.",["wear","wears","wore","wearing"],0,"It is essential that + S + V nguyên mẫu."],["We recommend that she ____ the deadline.",["not miss","doesn't miss","not misses","won't miss"],0,"Phủ định giả định: not + V."]]},{"t":"Động từ khuyết thiếu","k":"Động từ khuyết thiếu (mới)","r":[["Cấu trúc","modal + V nguyên mẫu; bị động modal + be + V3; hoàn thành modal + have + V3."],["Nghĩa","can/could (khả năng, xin phép), may/might (có thể), must (bắt buộc, suy đoán chắc chắn), should (nên), will/would (dự định, lịch sự)."],["Tương đương","have to (phải), be able to (có thể), be supposed to (được cho là phải), had better (tốt hơn nên)."],["Nhìn lại quá khứ","should have V3 (lẽ ra nên), must have V3 (chắc hẳn đã), could have V3 (lẽ ra có thể)."]],"q":[["All forms must ____ by the end of the day.",["complete","completed","be completed","completing"],2,"Modal bị động: must be + V3."],["You ____ have told me earlier about the change.",["should","must","can","will"],0,"should have V3 = lẽ ra nên."],["Guests ____ use the pool until 10 p.m.",["may","must to","should to","are able"],0,"may + V nguyên mẫu (được phép)."]]},{"t":"Mệnh đề danh từ và mệnh đề trạng ngữ","k":"Mệnh đề danh từ và mệnh đề trạng ngữ (mới)","r":[["Mệnh đề danh từ","that / whether / if / wh-word + S + V; làm chủ ngữ, tân ngữ hoặc bổ ngữ (What we need is…, I wonder whether…)."],["that vs what","what = điều mà (thiếu tân ngữ hoặc chủ ngữ); that theo sau là mệnh đề đầy đủ."],["whether or not","whether dùng được trước or not và sau giới từ; if thì không."],["Mệnh đề trạng ngữ","thời gian (when, while, as soon as, once, until), nguyên nhân (because, since, as), nhượng bộ (although, even though), điều kiện (if, unless, as long as, provided that), mục đích (so that)."],["Thì trong mệnh đề thời gian","dùng hiện tại thay cho tương lai (When the order arrives, we will call you)."]],"q":[["____ the client wants is a faster delivery.",["That","What","Which","Whether"],1,"What = điều mà, làm chủ ngữ."],["We will start the meeting as soon as everyone ____.",["arrives","will arrive","arrived","arriving"],0,"Mệnh đề thời gian dùng hiện tại cho tương lai."],["The board has not decided ____ to approve the budget.",["if","that","whether","what"],2,"whether + to V."]]},{"t":"12 thì trong tiếng Anh","k":"-","r":[["Hiện tại đơn","Cấu trúc: S + V(s/es) · S + do/does not + V · Do/Does + S + V? || Cách dùng: thói quen, sự thật, lịch trình cố định (The train leaves at 8 a.m.). || Dấu hiệu: always, usually, often, sometimes, every day, currently, regularly."],["Hiện tại tiếp diễn","Cấu trúc: S + am/is/are + V-ing. || Cách dùng: đang xảy ra lúc nói hoặc giai đoạn này; kế hoạch đã sắp xếp trong tương lai gần (We are meeting the client tomorrow). || Dấu hiệu: now, right now, at the moment, currently, this week, Look!/Listen!"],["Hiện tại hoàn thành","Cấu trúc: S + have/has + V3. || Cách dùng: việc bắt đầu trong quá khứ kéo dài đến hiện tại; việc vừa xong; kinh nghiệm, kết quả còn ở hiện tại. || Dấu hiệu: since, for, already, yet, just, recently, so far, over the past/last + thời gian, ever, never."],["Hiện tại hoàn thành tiếp diễn","Cấu trúc: S + have/has been + V-ing. || Cách dùng: nhấn mạnh quá trình liên tục từ quá khứ đến nay (She has been working here for five years). || Dấu hiệu: for, since, all day, all week, lately."],["Quá khứ đơn","Cấu trúc: S + V2/ed · S + did not + V · Did + S + V? || Cách dùng: việc đã xảy ra và kết thúc tại thời điểm xác định trong quá khứ. || Dấu hiệu: yesterday, last week/month/year, … ago, in 2020, previously."],["Quá khứ tiếp diễn","Cấu trúc: S + was/were + V-ing. || Cách dùng: đang xảy ra tại một thời điểm trong quá khứ; việc đang diễn ra thì việc khác xen vào (While I was driving, she called). || Dấu hiệu: at 9 p.m. yesterday, at that time, while, when."],["Quá khứ hoàn thành","Cấu trúc: S + had + V3. || Cách dùng: việc xảy ra trước một việc/mốc khác trong quá khứ. || Dấu hiệu: before, after, by the time + quá khứ đơn, by + mốc quá khứ, already."],["Quá khứ hoàn thành tiếp diễn","Cấu trúc: S + had been + V-ing. || Cách dùng: nhấn mạnh quá trình kéo dài trước một mốc quá khứ (They had been waiting for an hour when the bus arrived). || Dấu hiệu: for + thời gian + before/when + quá khứ đơn."],["Tương lai đơn","Cấu trúc: S + will + V · be going to + V (dự định có sẵn). || Cách dùng: quyết định tức thời, dự đoán, lời hứa, đề nghị. || Dấu hiệu: tomorrow, next week/month, soon, in + thời gian (in two days), within the next…"],["Tương lai tiếp diễn","Cấu trúc: S + will be + V-ing. || Cách dùng: đang diễn ra tại một thời điểm trong tương lai (At 10 a.m. tomorrow, I will be presenting the report). || Dấu hiệu: at this time tomorrow, at + giờ + tomorrow/next…"],["Tương lai hoàn thành","Cấu trúc: S + will have + V3. || Cách dùng: hoàn thành trước một mốc trong tương lai. || Dấu hiệu: by the time + hiện tại đơn, by + mốc tương lai, as of next…, by the end of this year."],["Tương lai hoàn thành tiếp diễn","Cấu trúc: S + will have been + V-ing. || Cách dùng: nhấn mạnh quá trình kéo dài tới một mốc tương lai (By next June, he will have been teaching for ten years). || Dấu hiệu: by/by the time … + for + khoảng thời gian."],["Bị động theo thì","Hiện tại: is/are (being) V3 · Quá khứ: was/were (being) V3 · Hoàn thành: has/have/had been V3 · Tương lai: will be V3 / will have been V3."],["Mẹo TOEIC","Mệnh đề sau when, before, after, as soon as, until, by the time, once, if dùng hiện tại (không dùng will) dù nói về tương lai. Tìm dấu hiệu thời gian trước, rồi xét chủ động/bị động và số ít/số nhiều."]],"q":[["The marketing team ____ on the new campaign since January.",["works","worked","has been working","will work"],2,"since + mốc thời gian, nhấn mạnh quá trình → hiện tại hoàn thành tiếp diễn."],["When the CEO arrived, the meeting ____ already.",["starts","has started","had started","will start"],2,"Việc xảy ra trước một việc khác trong quá khứ → quá khứ hoàn thành."],["At 3 p.m. tomorrow, Ms. Park ____ the new employees.",["trains","will be training","trained","has trained"],1,"Đang diễn ra tại một thời điểm trong tương lai → tương lai tiếp diễn."],["The company ____ its headquarters to Seoul two years ago.",["moves","has moved","moved","had moved"],2,"… ago → quá khứ đơn."],["Please call me as soon as the package ____.",["arrives","will arrive","arrived","arriving"],0,"Sau as soon as dùng hiện tại đơn cho tương lai."],["By the end of next month, we ____ more than 500 units.",["sell","sold","will have sold","have sold"],2,"By + mốc tương lai → tương lai hoàn thành."],["Look! The technicians ____ the air conditioner now.",["repair","are repairing","repaired","have repaired"],1,"Look! / now → hiện tại tiếp diễn."],["The new policy ____ by the board last Friday.",["approves","was approved","has approved","approved"],1,"Chính sách được phê duyệt, last Friday → bị động quá khứ đơn."]]}]</script>
+<script>
+{
+const J=id=>JSON.parse(document.getElementById(id).textContent);
+const V=J('vocab'),G=J('gram');
+const DECKS={};
+const mk=list=>list.map(([w,p,ipa,m])=>({id:'w:'+w.toLowerCase(),w,p,ipa,m}));
+const TK=Object.keys(V);TK.forEach((k,i)=>DECKS['t'+i]={n:k+' ('+V[k].length+' từ)',d:mk(V[k])});
+DECKS.all={n:'Tất cả '+TK.reduce((a,k)=>a+V[k].length,0)+' từ',d:TK.flatMap((k,i)=>DECKS['t'+i].d)};
+const ORDER=['all',...TK.map((k,i)=>'t'+i)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let known={};try{known=JSON.parse(localStorage.getItem('toeic-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('toeic-known',JSON.stringify(known))}catch(e){}};
+const opts=ORDER.map(k=>`<option value="${k}">${DECKS[k].n}</option>`).join('');
+['deck','qdeck','ldeck'].forEach(i=>$(i).innerHTML=opts);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+
+/* roadmap */
+const C=JSON.parse(document.getElementById('course').textContent);
+let done={};try{done=JSON.parse(localStorage.getItem('toeic-done')||'{}')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('toeic-done',JSON.stringify(done))}catch(e){}};
+let trk='nd',open={};
+const TN={nd:'Nghe – Đọc',nv:'Nói – Viết'};
+const allLes=[];for(const t of ['nd','nv'])C[t].forEach((s,si)=>s.i.forEach((it,ii)=>allLes.push({t,si,ii,id:t+'-'+si+'-'+ii,title:it[0]})));
+const secStat=(t,si)=>{const n=C[t][si].i.length;let k=0;for(let ii=0;ii<n;ii++)if(done[t+'-'+si+'-'+ii])k++;return[k,n]};
+const MILES=[10,25,50,75,100];
+const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3500)};
+const nextLes=()=>allLes.find(l=>l.t===trk&&!done[l.id])||allLes.find(l=>!done[l.id]);
+const overall=()=>{const k=allLes.filter(l=>done[l.id]).length;return[k,allLes.length]};
+const renderHero=()=>{const[k,n]=overall(),p=Math.round(k/n*100);$('ring').style.setProperty('--p',p);$('ringTxt').textContent=p+'%';
+const cps=['nd','nv'].flatMap(t=>C[t].map((s,si)=>secStat(t,si))).filter(([a,b])=>a===b).length,ncp=C.nd.length+C.nv.length;
+$('heroT').textContent=k===n?'Hoàn thành toàn bộ lộ trình 🎉':k?`Đã xong ${k}/${n} bài`:'Bắt đầu thôi!';
+$('heroS').textContent=`${cps}/${ncp} checkpoint đã đạt`;
+const nx=nextLes();$('nextBtn').hidden=!nx;if(nx)$('nextBtn').textContent=`Học tiếp → ${nx.title}`;
+$('miles').innerHTML=MILES.map(m=>`<span class="${p>=m?'on':''}">${p>=m?'✓ ':''}${m}%</span>`).join('')};
+const secHTML=(t,nx)=>C[t].map((s,si)=>{const[a,b]=secStat(t,si),p=Math.round(a/b*100),isOpen=open[t+si];
+return `<div class="sec${a===b?' done':''}"><button class="sh" data-t="${t}" data-s="${si}" aria-expanded="${!!isOpen}"><span class="num">${a===b?'✓':si+1}</span><span>${esc(s.h)}<small>${a===b?'Checkpoint đã đạt':a+'/'+b+(t==='ex'?' đề':' bài')}</small><span class="mini"><i style="width:${p}%"></i></span></span><span class="pct">${p}%</span></button>${isOpen?`<div class="body">${s.x.length?`<div class="extra">${s.x.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>`:''}${s.i.map(([tt,ls,note],ii)=>{const id=t+'-'+si+'-'+ii;return `<div class="les${done[id]?' ok':''}${nx&&nx.id===id?' cur':''}" id="l-${id}"><input type="checkbox" data-id="${id}" ${done[id]?'checked':''} aria-label="Đánh dấu hoàn thành: ${esc(tt)}"><div><span class="t">${ii+1}. ${esc(tt)}</span>${note?`<p class="note">${esc(note)}</p>`:''}<div class="links">${ls.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div></div></div>`}).join('')}</div>`:''}</div>`}).join('');
+const sum=t=>C[t].reduce((a,s,si)=>{const[x,y]=secStat(t,si);return[a[0]+x,a[1]+y]},[0,0]);
+const renderSecs=()=>{const[k,n]=sum(trk);$('trackStat').textContent=`${TN[trk]}: ${k}/${n} bài · ${C[trk].length} checkpoint`;$('secs').innerHTML=secHTML(trk,nextLes())};
+const renderEx=()=>{return;const[k,n]=sum('ex'),p=Math.round(k/n*100);$('exBar').style.width=p+'%';$('exStat').textContent=`Đã làm ${k}/${n} đề · ${C.ex.filter((s,si)=>{const[a,b]=secStat('ex',si);return a===b}).length}/${C.ex.length} bộ đề hoàn thành`;$('exSecs').innerHTML=secHTML('ex',null)};
+const renderRoad=()=>{renderHero();renderSecs()};
+const onClick=e=>{const h=e.target.closest('.sh[data-s]');if(!h)return;const key=h.dataset.t+h.dataset.s;open[key]=!open[key];h.dataset.t==='ex'?renderEx():renderSecs()};
+const onChange=e=>{const c=e.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id,[t,si]=id.split('-');
+const[pk,pn]=overall(),pp=Math.floor(pk/pn*100),[sa]=secStat(t,+si);
+if(c.checked)done[id]=1;else delete done[id];saveDone();
+const[a,b]=secStat(t,+si),[k,n]=overall(),p=Math.floor(k/n*100);
+if(a===b&&sa<b)toast(`🏁 Checkpoint đạt được: ${C[t][si].h}`);
+else if(t!=='ex'){const m=MILES.find(m=>pp<m&&p>=m);if(m)toast(`🎉 Bạn đã hoàn thành ${m}% lộ trình!`)}
+t==='ex'?renderEx():renderRoad()};
+for(const id of ['secs']){$(id).addEventListener('click',onClick);$(id).addEventListener('change',onChange)}
+document.querySelectorAll('.track button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;document.querySelectorAll('.track button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRoad()});
+$('nextBtn').onclick=()=>{const nx=nextLes();if(!nx)return;if(nx.t!==trk)document.querySelector(`.track button[data-t="${nx.t}"]`).click();open[nx.t+nx.si]=true;renderSecs();const el=document.getElementById('l-'+nx.id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('nav button')];
+const show=v=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(v==='road')renderRoad();if(v==='list')renderList();if(v==='quiz'&&!cur)nextQ();if(v==='gram'&&gi<0)nextG()};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* flashcards */
+let pile=[],pos=0,flipped=false;
+const build=()=>{const d=DECKS[$('deck').value].d;pile=$('onlyNew').checked?d.filter(x=>!known[x.id]):[...d];pile=shuffle(pile);pos=0;flipped=false;draw()};
+const prog=()=>{const d=DECKS[$('deck').value].d,k=d.filter(x=>known[x.id]).length;$('pbar').style.width=(k/d.length*100)+'%';$('pstat').textContent=`Đã thuộc ${k}/${d.length}`};
+const draw=()=>{prog();const c=$('card');if(!pile.length){c.innerHTML='<div><div class="w">Xong bộ này! 🎉</div><div class="hint">Bỏ chọn “Chỉ từ chưa thuộc” để ôn lại toàn bộ.</div></div>';return}
+const x=pile[pos];c.innerHTML=`<div><div class="w">${esc(x.w)}</div>${x.ipa?`<div class="ipa">${esc(x.ipa)}</div>`:''}<span class="pos">${esc(x.p)}</span>${flipped?`<div class="m">${esc(x.m)}</div>`:'<div class="hint">Chạm để xem nghĩa</div>'}<div class="hint">${pos+1} / ${pile.length}</div></div>`};
+const flip=()=>{if(!pile.length)return;flipped=!flipped;draw()};
+const move=n=>{if(!pile.length)return;pos=(pos+n+pile.length)%pile.length;flipped=false;draw()};
+$('card').onclick=flip;
+$('bPrev').onclick=()=>move(-1);
+$('bSay').onclick=()=>pile.length&&say(pile[pos].w);
+$('bAgain').onclick=()=>{if(!pile.length)return;delete known[pile[pos].id];save();move(1)};
+$('bGood').onclick=()=>{if(!pile.length)return;const dk=$('deck').value,dd=DECKS[dk].d,before=dd.every(x=>known[x.id]);known[pile[pos].id]=1;save();if(!before&&dd.every(x=>known[x.id]))toast('🏁 Checkpoint từ vựng: thuộc hết '+DECKS[dk].n);if($('onlyNew').checked){pile.splice(pos,1);if(pos>=pile.length)pos=0;flipped=false;draw()}else move(1)};
+$('deck').onchange=build;$('onlyNew').onchange=build;
+document.addEventListener('keydown',e=>{if($('v-cards').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key==='Enter'){e.preventDefault();$('bGood').click()}});
+
+/* vocab quiz */
+let cur=null,qr=0,qt=0;
+const nextQ=()=>{const d=DECKS[$('qdeck').value].d,en=$('qmode').value==='en';cur=d[Math.floor(Math.random()*d.length)];
+const wrong=shuffle(d.filter(x=>x.m!==cur.m&&x.w!==cur.w)).slice(0,3);const ch=shuffle([cur,...wrong]);
+$('qbox').innerHTML=`<p class="stat">${en?'Nghĩa của từ này là gì?':'Từ tiếng Anh nào có nghĩa này?'}</p><h2>${esc(en?cur.w:cur.m)}</h2>${en&&cur.ipa?`<div class="stat">${esc(cur.ipa)}</div>`:''}<div class="opts">${ch.map(x=>`<button data-r="${x===cur?1:0}">${esc(en?x.m:x.w)}</button>`).join('')}</div><div id="qnext"></div>`;
+if(en)say(cur.w);
+$('qbox').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if($('qbox').dataset.done==='1')return;$('qbox').dataset.done='1';qt++;const ok=b.dataset.r==='1';if(ok)qr++;b.classList.add(ok?'right':'wrong');$('qbox').querySelector('[data-r="1"]').classList.add('right');if(!en)say(cur.w);
+$('qscore').textContent=`Đúng ${qr}/${qt}`;$('qnext').innerHTML=`<div class="exp"><b>${esc(cur.w)}</b> ${esc(cur.ipa)} (${esc(cur.p)}): ${esc(cur.m)}</div><button style="margin-top:12px" id="qn">Câu tiếp →</button>`;$('qn').onclick=nextQ;$('qn').focus()});
+$('qbox').dataset.done='0'};
+$('qdeck').onchange=nextQ;$('qmode').onchange=nextQ;
+
+/* grammar */
+let gp={};try{gp=JSON.parse(localStorage.getItem('toeic-gram')||'{}')}catch(e){}
+const saveG=()=>{try{localStorage.setItem('toeic-gram',JSON.stringify(gp))}catch(e){}};
+const gLinks=g=>[];
+const gDone=ti=>G[ti].q.every((_,qi)=>gp[ti]&&gp[ti][qi]);
+let gOpen=-1;
+const renderG=()=>{const n=G.filter((_,i)=>gDone(i)).length;
+$('gramStat').textContent=`${n}/${G.length} chủ điểm đã đạt checkpoint (làm đúng hết câu kiểm tra)`;
+$('lessons').innerHTML=G.map((g,ti)=>{const ok=gDone(ti),isO=gOpen===ti;return `<div class="sec${ok?' done':''}"><button class="sh" data-g="${ti}" aria-expanded="${isO}"><span class="num">${ok?'✓':ti+1}</span><span>${esc(g.t)}<small>${ok?'Checkpoint đã đạt':g.r.length+' quy tắc · '+g.q.length+' câu kiểm tra'}</small></span><span class="pct">${isO?'−':'+'}</span></button>${isO?`<div class="body"><div class="links">${gLinks(g).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} gốc ↗</a>`).join('')}</div>${g.r.map(([a,b])=>`<div class="rule"><b>${esc(a)}</b><span>${b.split(' || ').map(esc).join('<br>')}</span></div>`).join('')}<h3 style="margin:16px 0 8px;font-size:20px">Kiểm tra nhanh</h3>${g.q.map(([q,o,a,ex],qi)=>`<div class="tq" data-g="${ti}" data-q="${qi}"><p style="margin:10px 0 4px;font-weight:600">${qi+1}. ${esc(q)}${gp[ti]&&gp[ti][qi]?' <span style="color:var(--ok)">✓</span>':''}</p><div class="opts">${o.map((x,i)=>`<button data-i="${i}">(${'ABCD'[i]}) ${esc(x)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}</div>`:''}</div>`}).join('')};
+$('lessons').addEventListener('click',e=>{const h=e.target.closest('.sh');if(h){const t=+h.dataset.g;gOpen=gOpen===t?-1:t;renderG();return}
+const b=e.target.closest('.tq .opts button');if(!b)return;const box=b.closest('.tq');if(box.dataset.done)return;box.dataset.done=1;
+const ti=+box.dataset.g,qi=+box.dataset.q,[,,a,ex]=G[ti].q[qi],ok=+b.dataset.i===a,was=gDone(ti);
+b.classList.add(ok?'right':'wrong');box.querySelector(`[data-i="${a}"]`).classList.add('right');
+box.querySelector('.fb').innerHTML=`<div class="exp">${ok?'Đúng! ':'Chưa đúng. '}${esc(ex)}</div>`;
+if(ok){gp[ti]=gp[ti]||{};gp[ti][qi]=1;saveG();if(!was&&gDone(ti)){toast('🏁 Checkpoint ngữ pháp: '+G[ti].t);setTimeout(renderG,1200)}}
+const n=G.filter((_,i)=>gDone(i)).length;$('gramStat').textContent=`${n}/${G.length} chủ điểm đã đạt checkpoint (làm đúng hết câu kiểm tra)`});
+renderG();
+
+const GQ=[
+['The new parking regulations ____ effective from next Monday.',['becomes','become','is becoming','has become'],1,'Chủ ngữ “regulations” số nhiều → become; “from next Monday” không dùng hiện tại hoàn thành.'],
+['Each applicant ____ to submit two letters of reference.',['are required','is required','require','have required'],1,'Each + N số ít → động từ số ít: is required.'],
+['A number of customers ____ about the delayed shipment.',['has complained','complains','have complained','is complaining'],2,'A number of + N số nhiều → động từ số nhiều.'],
+['The number of online orders ____ steadily this quarter.',['have risen','has risen','are rising','rise'],1,'The number of + N số nhiều → động từ số ít.'],
+['The brochures that ____ on the front desk are free for visitors.',['is placed','places','are placed','was placed'],2,'Động từ trong mệnh đề quan hệ hợp với “brochures” (số nhiều, bị động).'],
+['One of our suppliers ____ in Busan.',['are located','is located','locate','have located'],1,'One of + N số nhiều → động từ số ít.'],
+['Very ____ information about the merger has been released.',['few','many','little','several'],2,'information không đếm được → little.'],
+['Mr. Tanaka ____ the Tokyo branch since 2019.',['manages','managed','has managed','will manage'],2,'since + mốc thời gian → hiện tại hoàn thành.'],
+['By the time the renovation finishes next spring, the hotel ____ closed for eight months.',['has been','had been','will have been','was'],2,'By the time + mốc tương lai → tương lai hoàn thành.'],
+['The director ____ the new budget at last Friday’s meeting.',['presents','presented','has presented','will present'],1,'last Friday → quá khứ đơn.'],
+['The ____ of the new terminal is expected to take two years.',['construct','constructive','construction','constructively'],2,'Sau “The” và trước “of” cần danh từ.'],
+['Please ____ your badge at all times while in the building.',['wearing','wear','to wear','worn'],1,'Câu mệnh lệnh bắt đầu bằng động từ nguyên thể.'],
+['The manager requested that every employee ____ the safety training.',['completes','complete','completed','completing'],1,'request that + S + V nguyên thể (câu giả định).'],
+['Our sales figures remained ____ despite the economic downturn.',['stability','stable','stably','stabilize'],1,'Sau động từ liên kết remain cần tính từ.'],
+['The technicians responded ____ to the system malfunction.',['prompt','promptness','promptly','prompted'],2,'Bổ nghĩa cho động từ responded → trạng từ.'],
+['The museum offers a ____ selection of local crafts.',['wide','widely','width','widen'],0,'Trước danh từ “selection” cần tính từ.'],
+['Both the invoice and the receipt ____ enclosed in this envelope.',['is','are','was','has been'],1,'Both A and B → động từ số nhiều.'],
+['Hiring qualified staff ____ the company’s top priority this year.',['are','is','were','be'],1,'Chủ ngữ là V-ing → động từ số ít.']];
+GQ.push(...G.flatMap(g=>g.q));
+let gi=-1,gr=0,gt=0;const gorder=shuffle(GQ.map((_,i)=>i));
+const nextG=()=>{gi=(gi+1)%GQ.length;const[q,o,a,ex]=GQ[gorder[gi]];
+$('gbox').innerHTML=`<p class="stat">Câu ${gi+1}/${GQ.length}</p><p style="font-size:19px;font-weight:600;margin:0">${esc(q)}</p><div class="opts">${o.map((x,i)=>`<button data-i="${i}">(${'ABCD'[i]}) ${esc(x)}</button>`).join('')}</div><div id="gn"></div>`;
+let done=false;$('gbox').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;done=true;gt++;const ok=+b.dataset.i===a;if(ok)gr++;b.classList.add(ok?'right':'wrong');$('gbox').querySelector(`[data-i="${a}"]`).classList.add('right');$('gscore').textContent=`Đúng ${gr}/${gt}`;$('gn').innerHTML=`<div class="exp">${esc(ex)}</div><button style="margin-top:12px" id="gnb">Câu tiếp →</button>`;$('gnb').onclick=nextG;$('gnb').focus()})};
+
+/* list */
+const renderList=()=>{const q=$('lq').value.trim().toLowerCase();const d=DECKS[$('ldeck').value].d.filter(x=>!q||x.w.toLowerCase().includes(q)||x.m.toLowerCase().includes(q));
+$('ltb').innerHTML=d.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.w)}</b></td><td>${esc(x.p)}</td><td>${esc(x.ipa)}</td><td>${esc(x.m)}</td><td class="k">${known[x.id]?'✓':''}</td></tr>`).join('')};
+$('ldeck').onchange=renderList;$('lq').oninput=renderList;
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Bấm lần nữa để xoá';setTimeout(()=>{armed=false;$('reset').textContent='Xoá tiến độ'},3000);return}known={};save();armed=false;$('reset').textContent='Xoá tiến độ';renderList();build()};
+
+build();
+renderRoad();
+}
+</script>
+</body>
+</html>
